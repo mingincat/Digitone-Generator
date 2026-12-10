@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Familjen Grotesk", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-bg: #071416;
+  --color-bg-raised: #0c1c1f;
+  --color-surface: #102428;
+  --color-surface-2: #163036;
+  --color-line: #1f4650;
+  --color-fg: #d7ecee;
+  --color-muted: #8eafb4;
+  --color-dim: #5d8086;
+  --color-accent: #2fbfb3;
+  --color-accent-2: #8ee8de;
+  --color-accent-dim: #145e58;
+  --color-ink: #041012;
+
+  --radius-panel: 0.85rem;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  [role="slider"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+  }
+
+  input[type="number"] {
+    font-family: var(--font-mono);
+  }
+}
+
+.mix {
+  appearance: none;
+  height: 1.4rem;
+  background: transparent;
+  accent-color: var(--color-accent);
+}
+
+.mix::-webkit-slider-runnable-track {
+  height: 0.25rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--color-accent) var(--mix, 50%),
+    var(--color-surface-2) var(--mix, 50%)
+  );
+}
+
+.mix::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -0.4rem;
+  height: 1.05rem;
+  width: 0.55rem;
+  border-radius: 0.15rem;
+  background: var(--color-fg);
+  border: 1px solid var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
